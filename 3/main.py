@@ -12,6 +12,7 @@ class segment:
 @dataclass
 class equation:
     """Клас для нелінійного рівняння f(x) = 0 або x = phi(x)"""
+
     f: Callable[[float], float]
     df: Callable[[float], float] | None = None
     d2f: Callable[[float], float] | None = None
@@ -25,6 +26,7 @@ class equation:
 @dataclass
 class equationSystem:
     """Клас для системи рівнянь F(x) = 0 або x = Phi(x)"""
+
     F: Callable[[list[float]], list[float]]
     J: Callable[[list[float]], list[list[float]]] | None = None
     Phi: Callable[[list[float]], list[float]] | None = None
@@ -44,7 +46,7 @@ def norm_inf_matrix(A: list[list[float]]) -> float:
 
 
 def solve_linear_system(A: list[list[float]], b: list[float]) -> list[float]:
-    """Метод Гаусса для розв'язання A * delta = b"""
+    """Розв'язання A * delta = b"""
     n = len(b)
     M = [A[i][:] + [b[i]] for i in range(n)]
 
@@ -109,7 +111,9 @@ def _simple_iter_equation(eq: equation):
 
     print(f"Початкове наближення x_0 = {x_prev}")
     print("-" * 80)
-    print(f"{'Крок (k)':<10} | {'x^(k)':<18} | {'|x^(k) - x^(k-1)|':<22} | {'Оцінка похибки':<20}")
+    print(
+        f"{'Крок (k)':<10} | {'x^(k)':<18} | {'|x^(k) - x^(k-1)|':<22} | {'Оцінка похибки':<20}"
+    )
     print("-" * 80)
 
     k = 0
@@ -117,7 +121,7 @@ def _simple_iter_equation(eq: equation):
         k += 1
         x_curr = eq.phi(x_prev)
         diff = abs(x_curr - x_prev)
-        err_est = (q / (1.0 - q)) * diff  # Критерій з Фото 1 (п. 4)
+        err_est = (q / (1.0 - q)) * diff
 
         print(f"{k:<10} | {x_curr:<18.8f} | {diff:<22.8e} | {err_est:<20.8e}")
 
@@ -160,14 +164,18 @@ def _simple_iter_system(eq: equationSystem):
     k = 0
 
     print("-" * 80)
-    print(f"{'Крок (k)':<10} | {'x^(k)':<32} | {'||x^(k) - x^(k-1)||_inf':<24} | {'Оцінка похибки':<18}")
+    print(
+        f"{'Крок (k)':<10} | {'x^(k)':<32} | {'||x^(k) - x^(k-1)||_inf':<24} | {'Оцінка похибки':<18}"
+    )
     print("-" * 80)
 
     while True:
         k += 1
         x_curr = eq.Phi(x_prev)
         diff = norm_inf([x_curr[i] - x_prev[i] for i in range(len(x_curr))])
-        err_est = (q / (1.0 - q)) * diff  # Зупинка за критерієм: q / (1 - q) * ||...|| < eps
+        err_est = (
+            q / (1.0 - q)
+        ) * diff  # Зупинка за критерієм: q / (1 - q) * ||...|| < eps
 
         x_str = "[" + ", ".join(f"{val:11.8f}" for val in x_curr) + "]"
         print(f"{k:<10} | {x_str:<32} | {diff:<24.8e} | {err_est:<18.8e}")
@@ -224,7 +232,9 @@ def _newton_equation(eq: equation):
     x_prev = x0
     print(f"Початкове наближення: x0 = {x_prev}")
     print("-" * 80)
-    print(f"{'Крок (k)':<10} | {'x^(k)':<18} | {'|x^(k) - x^(k-1)|':<22} | {'Оцінка похибки':<20}")
+    print(
+        f"{'Крок (k)':<10} | {'x^(k)':<18} | {'|x^(k) - x^(k-1)|':<22} | {'Оцінка похибки':<20}"
+    )
     print("-" * 80)
 
     k = 0
@@ -264,7 +274,9 @@ def _newton_system(eq: equationSystem):
     x_prev = list(eq.x0)
     print(f"Початкове наближення x0: {x_prev}")
     print("-" * 80)
-    print(f"{'Крок (k)':<10} | {'x^(k)':<32} | {'||x^(k) - x^(k-1)||_inf':<24} | {'Оцінка похибки':<18}")
+    print(
+        f"{'Крок (k)':<10} | {'x^(k)':<32} | {'||x^(k) - x^(k-1)||_inf':<24} | {'Оцінка похибки':<18}"
+    )
     print("-" * 80)
 
     k = 0
@@ -306,7 +318,7 @@ if __name__ == "__main__":
         df=lambda x: math.exp(x) - 1.0,
         d2f=lambda x: math.exp(x),
         seg=segment(a=1.0, b=2.0),
-        eps=1e-6
+        eps=1e-6,
     )
     newton_method(eq_task1)
 
@@ -319,17 +331,17 @@ if __name__ == "__main__":
     eq_task2 = equationSystem(
         F=lambda v: [
             3.0 * v[0] - math.cos(v[0] + v[1]) - 1.0,
-            2.0 * v[1] + math.sin(v[0] - v[1]) - 0.5
+            2.0 * v[1] + math.sin(v[0] - v[1]) - 0.5,
         ],
         Phi=lambda v: [
             (1.0 + math.cos(v[0] + v[1])) / 3.0,
-            (0.5 - math.sin(v[0] - v[1])) / 2.0
+            (0.5 - math.sin(v[0] - v[1])) / 2.0,
         ],
         J_Phi=lambda v: [
             [-math.sin(v[0] + v[1]) / 3.0, -math.sin(v[0] + v[1]) / 3.0],
-            [-math.cos(v[0] - v[1]) / 2.0,  math.cos(v[0] - v[1]) / 2.0]
+            [-math.cos(v[0] - v[1]) / 2.0, math.cos(v[0] - v[1]) / 2.0],
         ],
         x0=[0.6, -0.1],
-        eps=1e-5
+        eps=1e-5,
     )
     simple_iter_method(eq_task2)
