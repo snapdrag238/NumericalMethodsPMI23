@@ -1,6 +1,5 @@
 from math import log2, sqrt
 
-import matplotlib
 import matplotlib.pyplot as plt
 
 VARIANTS = {
@@ -193,10 +192,7 @@ def solve_variant(v, name, f, df, d2f, d4f, a, b, xstar):
     plt.grid(alpha=0.3)
     plt.legend()
     plt.tight_layout()
-    plt.savefig(f"splines_variant{v}.png", dpi=150)
-    print(f"\nГрафік збережено: splines_variant{v}.png")
-    if matplotlib.get_backend().lower() != "agg":
-        plt.show()
+    plt.show()
 
 
 def main():
