@@ -2,7 +2,7 @@ import math
 
 import matplotlib.pyplot as plt
 
-# ---------- Варіант 15: y' = y/(1+x) + 1, y(0) = 1, x in [0; 1] ----------
+# варіант 15: y' = y/(1+x) + 1, y(0) = 1, x in [0; 1]
 X0, Y0, LENGTH = 0.0, 1.0, 1.0
 
 
